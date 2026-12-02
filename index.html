@@ -2,16 +2,16 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Joel Oliveira. — Desenvolvimento de Sites &amp; Sistemas Web</title>
     <meta
       name="description"
-      content="Joel Oliveira — Desenvolvimento de sites modernos, sistemas web rápidos e soluções digitais estratégicas para negócios locais."
+      content="Joel Oliveira — Portfólio interativo de projetos reais em produção e demonstrações de sistemas web, sites institucionais, cardápios digitais, agendas e CRMs."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -22,7 +22,8 @@
     <div class="bg-glow" aria-hidden="true"></div>
 
     <!-- HEADER -->
-    <header class="topbar">
+    <header class="topbar" id="topbar">
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
       <div class="container topbar-inner">
         <a href="#inicio" class="brand" aria-label="Joel Oliveira — Início">
           <svg class="jo-logo" viewBox="-10 0 215 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -39,15 +40,71 @@
           <span class="brand-name">Joel Oliveira<span class="dot">.</span></span>
         </a>
 
-        <nav class="nav-links" aria-label="Navegação principal">
-          <a href="#inicio">Início</a>
-          <a href="#portfolio">Projetos</a>
-          <a href="#processo">Processo</a>
-          <a href="#stack">Stack</a>
-          <a href="#contato">Contato</a>
+        <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+          <a href="#inicio" class="nav-link is-active" data-section="inicio">Início</a>
+          <a href="#portfolio" class="nav-link" data-section="portfolio">Projetos</a>
+          <a href="#processo" class="nav-link" data-section="processo">Processo</a>
+          <a href="#stack" class="nav-link" data-section="stack">Stack</a>
+          <a href="#contato" class="nav-link" data-section="contato">Contato</a>
         </nav>
 
-        <a href="#contato" class="btn btn-outline-pill">Falar comigo <span aria-hidden="true">↗</span></a>
+        <div class="topbar-actions">
+          <a href="#contato" class="btn btn-outline-pill topbar-cta">Falar comigo <span aria-hidden="true">↗</span></a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+        <div class="container mobile-nav-inner">
+          <nav class="mobile-nav-links" aria-label="Navegação mobile">
+            <a href="#inicio" class="mobile-nav-link" data-section="inicio">
+              <span class="nav-num">01</span>
+              <span class="nav-txt">Início</span>
+              <span class="nav-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#portfolio" class="mobile-nav-link" data-section="portfolio">
+              <span class="nav-num">02</span>
+              <span class="nav-txt">Projetos &amp; Demos</span>
+              <span class="nav-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#processo" class="mobile-nav-link" data-section="processo">
+              <span class="nav-num">03</span>
+              <span class="nav-txt">Como Construo</span>
+              <span class="nav-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#stack" class="mobile-nav-link" data-section="stack">
+              <span class="nav-num">04</span>
+              <span class="nav-txt">Stack &amp; Métricas</span>
+              <span class="nav-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#contato" class="mobile-nav-link" data-section="contato">
+              <span class="nav-num">05</span>
+              <span class="nav-txt">Contato</span>
+              <span class="nav-arrow" aria-hidden="true">→</span>
+            </a>
+          </nav>
+          <div class="mobile-nav-footer">
+            <a href="#contato" class="btn btn-accent btn-block mobile-nav-cta">
+              Falar comigo <span aria-hidden="true">↗</span>
+            </a>
+            <div class="mobile-nav-meta">
+              <a href="https://github.com/joeloliveira123" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              <a href="mailto:joel.jfo.oliveira@gmail.com">EMAIL ↗</a>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -57,7 +114,7 @@
         <div class="container">
           <div class="hero-meta-bar">
             <span class="meta-tag"><span class="pulse-dot" aria-hidden="true"></span> DESENVOLVEDOR WEB • SISTEMAS FULL-STACK</span>
-            <span class="meta-code">01 — PORTFÓLIO / 2026</span>
+            <span class="meta-code">01 — PORTFÓLIO INTERATIVO / 2026</span>
           </div>
 
           <div class="hero-grid">
@@ -67,37 +124,82 @@
               </h1>
               <p class="hero-lead">
                 Código bem pensado. Sistemas rápidos. Foco em resultado.<br />
-                Olá, sou <strong>Joel Oliveira</strong> — desenvolvedor de sites e sistemas web sob medida para negócios locais.
+                Olá, sou <strong>Joel Oliveira</strong> — aqui você explora <strong>projetos reais em produção</strong> e <strong>demonstrações interativas</strong> de sites institucionais, cardápios digitais, agendas e CRMs, com detalhes técnicos de como cada sistema foi criado.
               </p>
               <div class="hero-cta">
-                <a href="#portfolio" class="btn btn-accent">Ver projetos <span aria-hidden="true">↗</span></a>
-                <a href="#processo" class="btn btn-dark">Como trabalho <span aria-hidden="true">↗</span></a>
+                <a href="#portfolio" class="btn btn-accent">Explorar projetos <span aria-hidden="true">↗</span></a>
+                <button type="button" class="btn btn-dark" id="hero-filter-real-btn">
+                  Ver projetos reais (2)
+                </button>
+                <a href="#processo" class="btn btn-ghost">Como crio <span aria-hidden="true">↓</span></a>
               </div>
             </div>
 
+            <!-- HERO INTERACTIVE EXPLORER CARD -->
             <div class="hero-visual">
-              <div class="visual-card">
+              <div class="visual-card" id="hero-explorer">
                 <div class="visual-card-glow" aria-hidden="true"></div>
                 <div class="visual-window-top">
-                  <span class="win-dot"></span>
-                  <span class="win-dot"></span>
-                  <span class="win-dot"></span>
-                  <span class="win-url">joeloliveira.dev</span>
-                </div>
-                <div class="visual-center">
-                  <svg class="visual-monogram" viewBox="-10 0 215 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M58 38 V104 C58 130 43 144 23 144 C8 144 -3 136 -9 124" transform="translate(18,-10)" fill="none" stroke="url(#joGradient)" stroke-width="22" stroke-linecap="round" />
-                    <path d="M78 97 C78 66 94 27 129 27 C159 27 178 48 178 75 C178 104 158 125 131 125 C109 125 94 115 84 99" fill="none" stroke="url(#joGradient)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                  <div class="visual-stats">
-                    <div class="stat-pill"><span>+6</span> Projetos online</div>
-                    <div class="stat-pill"><span>100%</span> Responsivo</div>
+                  <div class="win-dots" aria-hidden="true">
+                    <span class="win-dot"></span>
+                    <span class="win-dot"></span>
+                    <span class="win-dot"></span>
+                  </div>
+                  <div class="visual-mode-tabs" role="tablist" aria-label="Modos de visualização do portfólio">
+                    <button type="button" class="visual-tab active" data-hero-tab="overview" role="tab" aria-selected="true">Visão Geral</button>
+                    <button type="button" class="visual-tab" data-hero-tab="architecture" role="tab" aria-selected="false">Arquitetura</button>
+                    <button type="button" class="visual-tab" data-hero-tab="spotlight" role="tab" aria-selected="false">Raio-X</button>
                   </div>
                 </div>
-                <a href="#portfolio" class="visual-badge">
-                  <span class="visual-badge-kicker">WEB • SISTEMAS • MOBILE-FIRST</span>
-                  <span class="visual-badge-title">Engenharia &amp; Design <span aria-hidden="true">↗</span></span>
-                </a>
+
+                <!-- TAB 1: OVERVIEW -->
+                <div class="visual-panel active" data-hero-panel="overview">
+                  <div class="visual-center">
+                    <svg class="visual-monogram" viewBox="-10 0 215 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M58 38 V104 C58 130 43 144 23 144 C8 144 -3 136 -9 124" transform="translate(18,-10)" fill="none" stroke="url(#joGradient)" stroke-width="22" stroke-linecap="round" />
+                      <path d="M78 97 C78 66 94 27 129 27 C159 27 178 48 178 75 C178 104 158 125 131 125 C109 125 94 115 84 99" fill="none" stroke="url(#joGradient)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <div class="visual-stats">
+                      <button type="button" class="stat-pill stat-pill-btn is-real" data-jump-nature="real">
+                        <span class="stat-dot real"></span>
+                        <strong>2</strong> Projetos Reais
+                      </button>
+                      <button type="button" class="stat-pill stat-pill-btn is-demo" data-jump-nature="demo">
+                        <span class="stat-dot demo"></span>
+                        <strong>7</strong> Demos Interativas
+                      </button>
+                      <span class="stat-pill"><strong>100%</strong> Responsivo</span>
+                    </div>
+                  </div>
+                  <div class="visual-bottom-row">
+                    <div class="visual-note">
+                      Clique nos números acima para filtrar <strong>Projetos Reais</strong> ou <strong>Demos</strong>
+                    </div>
+                    <a href="#portfolio" class="visual-badge">
+                      <span class="visual-badge-kicker">WEB • SISTEMAS • MOBILE-FIRST</span>
+                      <span class="visual-badge-title">Explorar portfólio <span aria-hidden="true">↗</span></span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- TAB 2: ARCHITECTURE -->
+                <div class="visual-panel" data-hero-panel="architecture" hidden>
+                  <div class="arch-explorer">
+                    <p class="arch-intro">Clique em uma camada para ver como os sites são estruturados:</p>
+                    <div class="arch-layers" role="tablist" aria-label="Camadas da arquitetura">
+                      <button type="button" class="arch-layer-btn active" data-arch="ui">01 · Interface &amp; UX</button>
+                      <button type="button" class="arch-layer-btn" data-arch="logic">02 · Estado &amp; Regras</button>
+                      <button type="button" class="arch-layer-btn" data-arch="data">03 · Dados &amp; APIs</button>
+                      <button type="button" class="arch-layer-btn" data-arch="deploy">04 · Segurança &amp; Deploy</button>
+                    </div>
+                    <div class="arch-detail-box" id="arch-detail-box" aria-live="polite"></div>
+                  </div>
+                </div>
+
+                <!-- TAB 3: SPOTLIGHT CAROUSEL -->
+                <div class="visual-panel" data-hero-panel="spotlight" hidden>
+                  <div class="spotlight-box" id="hero-spotlight-box" aria-live="polite"></div>
+                </div>
               </div>
               <a href="#capacidades" class="scroll-hint">ROLE PARA EXPLORAR ↓</a>
             </div>
@@ -107,37 +209,46 @@
           <div id="capacidades" class="capabilities-strip">
             <div class="cap-head-row">
               <div>
-                <span class="cap-kicker">FULL-STACK</span>
-                <span class="cap-sub">Plataformas web</span>
+                <span class="cap-kicker">PROJETOS REAIS</span>
+                <span class="cap-sub">Sistemas em uso contínuo</span>
               </div>
               <div>
-                <span class="cap-kicker">NEGÓCIOS LOCAIS</span>
-                <span class="cap-sub">Cardápios &amp; agendas</span>
+                <span class="cap-kicker">DEMOS INTERATIVAS</span>
+                <span class="cap-sub">Protótipos navegáveis ao vivo</span>
               </div>
               <div>
-                <span class="cap-kicker">MOBILE-FIRST</span>
-                <span class="cap-sub">Sites de alta conversão</span>
+                <span class="cap-kicker">ARQUITETURA CLARA</span>
+                <span class="cap-sub">Código, stack e entregas</span>
               </div>
             </div>
 
             <div class="cap-cards">
-              <article class="cap-card">
-                <div class="cap-icon" aria-hidden="true">⌘</div>
-                <h3>Desenvolvimento Full-Stack</h3>
-                <p>Interfaces modernas e sistemas confiáveis, do front-end responsivo ao banco de dados.</p>
-              </article>
+              <button type="button" class="cap-card cap-card-interactive" data-cap-filter="site-institucional">
+                <div class="cap-card-top">
+                  <div class="cap-icon" aria-hidden="true">⌘</div>
+                  <span class="cap-action-tag">Filtrar categoria →</span>
+                </div>
+                <h3>Sites Institucionais &amp; Portais</h3>
+                <p>Presença digital real para instituições e marcas, com conteúdo dinâmico em nuvem e carregamento instantâneo.</p>
+              </button>
 
-              <article class="cap-card">
-                <div class="cap-icon" aria-hidden="true">✦</div>
+              <button type="button" class="cap-card cap-card-interactive" data-cap-filter="web-negocios">
+                <div class="cap-card-top">
+                  <div class="cap-icon" aria-hidden="true">✦</div>
+                  <span class="cap-action-tag">Ver demos →</span>
+                </div>
                 <h3>Sistemas para Negócios</h3>
-                <p>Cardápios digitais, agendas online, CRM, fluxo de caixa e pedidos direto no WhatsApp.</p>
-              </article>
+                <p>Cardápios digitais, agendas online sem conflito, CRM comercial, fluxo de caixa e pedidos direto no WhatsApp.</p>
+              </button>
 
-              <article class="cap-card">
-                <div class="cap-icon" aria-hidden="true">◈</div>
-                <h3>Experiências Rápidas</h3>
-                <p>Páginas leves, visual profissional no celular e estrutura pensada para gerar contatos.</p>
-              </article>
+              <button type="button" class="cap-card cap-card-interactive" data-cap-filter="educacao-dados">
+                <div class="cap-card-top">
+                  <div class="cap-icon" aria-hidden="true">◈</div>
+                  <span class="cap-action-tag">Ver PWA real →</span>
+                </div>
+                <h3>Apps Web, PWAs &amp; Dados</h3>
+                <p>Aplicações instaláveis com processamento local no navegador, simulações interativas e painéis analíticos.</p>
+              </button>
             </div>
           </div>
         </div>
@@ -148,78 +259,128 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <p class="section-kicker">01 / O TRABALHO</p>
+              <p class="section-kicker">01 / CATÁLOGO INTERATIVO DE PROJETOS</p>
               <h2 class="section-title">Projetos <span class="text-accent">selecionados.</span></h2>
             </div>
 
-            <div class="filter-tabs" role="tablist" aria-label="Filtrar por categoria">
+            <div class="filter-tabs" role="tablist" aria-label="Filtrar por classificação">
               <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
-                Todos
+                Todos <span class="tab-count" data-count-for="all">9</span>
+              </button>
+              <button class="filter-btn" data-filter="site-institucional" role="tab" aria-selected="false">
+                Site Institucional <span class="tab-count" data-count-for="site-institucional">2</span>
               </button>
               <button class="filter-btn" data-filter="web-negocios" role="tab" aria-selected="false">
-                Web &amp; Negócios
+                Sistemas &amp; Negócios <span class="tab-count" data-count-for="web-negocios">5</span>
               </button>
               <button class="filter-btn" data-filter="educacao-dados" role="tab" aria-selected="false">
-                Educação &amp; Dados
+                Educação &amp; Dados <span class="tab-count" data-count-for="educacao-dados">1</span>
               </button>
               <button class="filter-btn" data-filter="esportes" role="tab" aria-selected="false">
-                Esportes
+                Esportes <span class="tab-count" data-count-for="esportes">1</span>
               </button>
             </div>
+          </div>
+
+          <!-- TRANSPARENCY & INTERACTIVE TOOLBAR -->
+          <div class="portfolio-toolbar">
+            <div class="nature-switcher" role="group" aria-label="Filtrar entre projetos reais e demos">
+              <button type="button" class="nature-btn active" data-nature="all">
+                Todos <span class="nature-count">9</span>
+              </button>
+              <button type="button" class="nature-btn is-real" data-nature="real">
+                <span class="nature-dot real" aria-hidden="true"></span>
+                Projetos Reais <span class="nature-count">2</span>
+              </button>
+              <button type="button" class="nature-btn is-demo" data-nature="demo">
+                <span class="nature-dot demo" aria-hidden="true"></span>
+                Demos Interativas <span class="nature-count">7</span>
+              </button>
+            </div>
+
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                id="project-search"
+                class="search-input"
+                placeholder="Buscar por nome, tecnologia (Next.js, Firebase) ou função..."
+                aria-label="Buscar projetos por nome, tecnologia ou funcionalidade"
+              />
+              <button type="button" id="search-clear" class="search-clear hidden" aria-label="Limpar busca">×</button>
+            </div>
+          </div>
+
+          <div class="clarity-banner" role="note">
+            <div class="clarity-item">
+              <span class="nature-badge real"><span class="nature-dot real" aria-hidden="true"></span> Projeto Real · Em Produção</span>
+              <span><strong>Boletim Inteligente 2026</strong> e <strong>Semente da Multiplicação</strong> são projetos reais, ativos e funcionando em uso verdadeiro.</span>
+            </div>
+            <div class="clarity-item">
+              <span class="nature-badge demo"><span class="nature-dot demo" aria-hidden="true"></span> Demo Interativa</span>
+              <span>Os demais sistemas são <strong>demonstrações navegáveis</strong> criadas para você testar fluxos, telas e personalização ao vivo.</span>
+            </div>
+          </div>
+
+          <div class="active-filter-bar hidden" id="active-filter-bar">
+            <span id="active-filter-summary"></span>
+            <button type="button" id="reset-all-filters" class="reset-filters-btn">Limpar filtros</button>
           </div>
 
           <div id="projects-grid" class="projects-bento"></div>
         </div>
       </section>
 
-      <!-- PROCESSO / COMO PENSO -->
+      <!-- PROCESSO / COMO CONSTRUO -->
       <section id="processo" class="section">
         <div class="container">
           <div class="process-box">
             <div class="process-copy">
-              <p class="section-kicker">02 / COMO EU TRABALHO</p>
+              <p class="section-kicker">02 / COMO CADA PROJETO É CRIADO</p>
               <h2 class="section-title">Do conceito ao <span class="text-accent">produto real.</span></h2>
               <p class="process-desc">
-                Clareza estratégica, design expressivo e engenharia sólida — do primeiro rascunho até a publicação em produção.
+                Clique nas etapas ao lado para inspecionar o que acontece em cada fase da criação — do levantamento da regra de negócio até a arquitetura de dados e publicação em produção.
               </p>
             </div>
 
-            <div class="process-preview" aria-hidden="true">
-              <div class="preview-card">
-                <div class="preview-header">
-                  <span>• Workspace do projeto</span>
-                  <span class="preview-live">• LIVE PREVIEW</span>
-                </div>
-                <div class="preview-cols">
-                  <div class="preview-mini">
-                    <span>VISÃO GERAL</span>
-                    <div class="preview-bar"></div>
-                  </div>
-                  <div class="preview-mini">
-                    <span>FLUXOS</span>
-                    <div class="preview-bar short"></div>
-                  </div>
-                  <div class="preview-mini">
-                    <span>MÉTRICAS</span>
-                    <div class="preview-bar"></div>
-                  </div>
-                </div>
+            <div class="process-preview" aria-live="polite">
+              <div class="preview-card" id="process-preview-card">
+                <!-- Populated interactively by app.js -->
               </div>
             </div>
 
-            <div class="process-steps">
-              <div class="step-item">
-                <h3>Descobrir <span class="text-accent">→</span></h3>
-                <p>Entender a oportunidade e o público</p>
-              </div>
-              <div class="step-item">
-                <h3>Construir <span class="text-accent">→</span></h3>
-                <p>Tornar o complexo simples de usar</p>
-              </div>
-              <div class="step-item">
-                <h3>Refinar <span class="text-accent">→</span></h3>
-                <p>Cuidar de cada interação e detalhe</p>
-              </div>
+            <div class="process-steps" role="tablist" aria-label="Etapas de criação dos projetos">
+              <button type="button" class="step-item active" data-step="discover" role="tab" aria-selected="true">
+                <span class="step-index">01</span>
+                <div>
+                  <h3>Descobrir <span class="text-accent">→</span></h3>
+                  <p>Entender o problema real, fluxo do usuário e classificação do sistema</p>
+                </div>
+              </button>
+              <button type="button" class="step-item" data-step="architect" role="tab" aria-selected="false">
+                <span class="step-index">02</span>
+                <div>
+                  <h3>Arquitetar <span class="text-accent">→</span></h3>
+                  <p>Definir stack, modelagem de banco, segurança e responsividade</p>
+                </div>
+              </button>
+              <button type="button" class="step-item" data-step="build" role="tab" aria-selected="false">
+                <span class="step-index">03</span>
+                <div>
+                  <h3>Construir <span class="text-accent">→</span></h3>
+                  <p>Desenvolver interface rápida, validação de dados e integrações</p>
+                </div>
+              </button>
+              <button type="button" class="step-item" data-step="ship" role="tab" aria-selected="false">
+                <span class="step-index">04</span>
+                <div>
+                  <h3>Refinar &amp; Publicar <span class="text-accent">→</span></h3>
+                  <p>Testes em múltiplos dispositivos, performance e deploy contínuo</p>
+                </div>
+              </button>
             </div>
           </div>
         </div>
@@ -229,20 +390,23 @@
       <section id="stack" class="section">
         <div class="container toolkit-grid">
           <div class="toolkit-col">
-            <p class="section-kicker">03 / FERRAMENTAS</p>
+            <p class="section-kicker">03 / FERRAMENTAS INTERATIVAS</p>
             <h2 class="section-title-sm">Tecnologias do <span class="text-accent">dia a dia.</span></h2>
-            <div class="tech-pills">
-              <span class="tech-pill active">React</span>
-              <span class="tech-pill">Next.js</span>
-              <span class="tech-pill">TypeScript</span>
-              <span class="tech-pill">JavaScript</span>
-              <span class="tech-pill">Node.js</span>
-              <span class="tech-pill">Supabase</span>
-              <span class="tech-pill">Firebase</span>
-              <span class="tech-pill">Tailwind CSS</span>
-              <span class="tech-pill">APIs &amp; WhatsApp</span>
-              <span class="tech-pill">UI Engineering</span>
+            <p class="toolkit-hint">Selecione uma tecnologia para ver em quais projetos ela foi aplicada:</p>
+            <div class="tech-pills" role="tablist" aria-label="Explorar tecnologias utilizadas">
+              <button type="button" class="tech-pill active" data-tech="Next.js" role="tab" aria-selected="true">Next.js</button>
+              <button type="button" class="tech-pill" data-tech="React" role="tab" aria-selected="false">React</button>
+              <button type="button" class="tech-pill" data-tech="TypeScript" role="tab" aria-selected="false">TypeScript</button>
+              <button type="button" class="tech-pill" data-tech="JavaScript" role="tab" aria-selected="false">JavaScript</button>
+              <button type="button" class="tech-pill" data-tech="Supabase" role="tab" aria-selected="false">Supabase</button>
+              <button type="button" class="tech-pill" data-tech="Firebase" role="tab" aria-selected="false">Firebase</button>
+              <button type="button" class="tech-pill" data-tech="Tailwind CSS" role="tab" aria-selected="false">Tailwind CSS</button>
+              <button type="button" class="tech-pill" data-tech="PWA" role="tab" aria-selected="false">PWA &amp; PDF Local</button>
+              <button type="button" class="tech-pill" data-tech="WhatsApp" role="tab" aria-selected="false">WhatsApp &amp; APIs</button>
+              <button type="button" class="tech-pill" data-tech="Zod" role="tab" aria-selected="false">Zod &amp; Validação</button>
             </div>
+
+            <div class="tech-spotlight" id="tech-spotlight" aria-live="polite"></div>
           </div>
 
           <div class="toolkit-col">
@@ -254,15 +418,15 @@
               <li>
                 <span class="practice-dot" aria-hidden="true"></span>
                 <div>
-                  <strong>Engenharia focada em produto</strong>
-                  <p>Unindo senso de design e profundidade técnica para gerar resultado real.</p>
+                  <strong>Engenharia transparente</strong>
+                  <p>Cada sistema exibe sua classificação, stack, modelo de dados e se está em produção real ou modo demonstração.</p>
                 </div>
               </li>
               <li>
                 <span class="practice-dot" aria-hidden="true"></span>
                 <div>
                   <strong>Desenvolvimento ponta a ponta</strong>
-                  <p>Do protótipo interativo à aplicação publicada e rodando em produção.</p>
+                  <p>Do protótipo responsivo e regras de negócio no servidor até a aplicação publicada na Vercel.</p>
                 </div>
               </li>
             </ul>
@@ -274,28 +438,45 @@
       <section id="contato" class="section">
         <div class="container">
           <div class="cta-banner">
-            <div>
+            <div class="cta-main">
               <p class="section-kicker">05 / COMECE ALGO NOVO</p>
               <h2 class="cta-title">
                 Tem uma grande ideia?<br />
                 <span class="text-accent">Vamos tirar do papel.</span>
               </h2>
               <p class="cta-sub">
-                Aberto a novos projetos digitais, sites institucionais e sistemas sob medida.
+                Escolha o tipo de projeto abaixo para montar uma mensagem rápida ou copie meu e-mail direto:
               </p>
-              <a
-                href="mailto:joel.jfo.oliveira@gmail.com?subject=Or%C3%A7amento%20de%20Projeto"
-                class="cta-email"
-              >
-                <span aria-hidden="true">✉</span> joel.jfo.oliveira@gmail.com
-              </a>
+
+              <div class="contact-topics" role="group" aria-label="Tipo de projeto para orçamento">
+                <button type="button" class="topic-chip active" data-topic="Site Institucional">Site Institucional</button>
+                <button type="button" class="topic-chip" data-topic="Cardápio Digital & Delivery">Cardápio &amp; Delivery</button>
+                <button type="button" class="topic-chip" data-topic="Agenda Online">Agenda Online</button>
+                <button type="button" class="topic-chip" data-topic="CRM & Painel de Gestão">CRM &amp; Gestão</button>
+                <button type="button" class="topic-chip" data-topic="Sistema Web / PWA">Sistema Web / PWA</button>
+              </div>
+
+              <div class="cta-email-row">
+                <a
+                  href="mailto:joel.jfo.oliveira@gmail.com?subject=Or%C3%A7amento%20-%20Site%20Institucional"
+                  class="cta-email"
+                  id="cta-email-link"
+                >
+                  <span aria-hidden="true">✉</span> joel.jfo.oliveira@gmail.com
+                </a>
+                <button type="button" class="copy-email-btn" id="copy-email-btn">
+                  Copiar e-mail
+                </button>
+              </div>
             </div>
+
             <div class="cta-actions">
               <a
-                href="mailto:joel.jfo.oliveira@gmail.com?subject=Or%C3%A7amento%20de%20Projeto"
+                href="mailto:joel.jfo.oliveira@gmail.com?subject=Or%C3%A7amento%20-%20Site%20Institucional"
                 class="btn btn-accent btn-lg"
+                id="cta-primary-btn"
               >
-                Vamos trabalhar juntos <span aria-hidden="true">↗</span>
+                Solicitar orçamento <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
@@ -317,7 +498,7 @@
       </div>
     </footer>
 
-    <!-- MODAL DE DETALHES -->
+    <!-- MODAL DE RAIO-X DO PROJETO -->
     <div id="project-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-backdrop" id="modal-backdrop"></div>
       <div class="modal-dialog">
@@ -333,25 +514,66 @@
           <p id="modal-tagline" class="modal-tagline"></p>
         </div>
 
-        <div id="modal-preview-wrap" class="modal-preview hidden">
-          <img id="modal-preview-img" src="" alt="" />
+        <div class="modal-tabs" role="tablist" aria-label="Seções do projeto">
+          <button type="button" class="modal-tab active" data-modal-tab="overview" role="tab" aria-selected="true">Visão Geral</button>
+          <button type="button" class="modal-tab" data-modal-tab="creation" role="tab" aria-selected="false">Como Foi Criado</button>
+          <button type="button" class="modal-tab" data-modal-tab="specs" role="tab" aria-selected="false">Ficha Técnica</button>
         </div>
 
         <div class="modal-body">
-          <div class="modal-block">
-            <h3>Sobre o Projeto</h3>
-            <p id="modal-description"></p>
+          <!-- MODAL TAB 1: VISÃO GERAL -->
+          <div class="modal-tab-panel active" data-modal-panel="overview">
+            <div id="modal-preview-wrap" class="modal-preview hidden">
+              <img id="modal-preview-img" src="" alt="" />
+            </div>
+
+            <div class="modal-nature-callout" id="modal-nature-callout"></div>
+
+            <div class="modal-block">
+              <h3>O que é este projeto</h3>
+              <p id="modal-description"></p>
+            </div>
+
+            <div class="modal-block">
+              <h3>Principais Entregas</h3>
+              <ul id="modal-features" class="feature-list"></ul>
+            </div>
           </div>
 
-          <div class="modal-block">
-            <h3>Principais Entregas</h3>
-            <ul id="modal-features" class="feature-list"></ul>
+          <!-- MODAL TAB 2: COMO FOI CRIADO -->
+          <div class="modal-tab-panel" data-modal-panel="creation" hidden>
+            <div class="modal-block">
+              <h3>Stack &amp; Tecnologias</h3>
+              <div id="modal-tech-list" class="modal-tech-pills"></div>
+            </div>
+
+            <div class="modal-block">
+              <h3>Arquitetura &amp; Engenharia</h3>
+              <p id="modal-architecture"></p>
+            </div>
+
+            <div class="modal-block">
+              <h3>Como foi construído passo a passo</h3>
+              <ol id="modal-creation-steps" class="creation-steps-list"></ol>
+            </div>
           </div>
 
-          <div id="modal-live-wrap" class="live-wrap hidden">
-            <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
-              Acessar projeto online
-            </a>
+          <!-- MODAL TAB 3: FICHA TÉCNICA -->
+          <div class="modal-tab-panel" data-modal-panel="specs" hidden>
+            <div class="specs-grid" id="modal-specs-grid"></div>
+          </div>
+
+          <div class="modal-footer-bar">
+            <div class="modal-nav-arrows">
+              <button type="button" class="modal-nav-btn" id="modal-prev-btn" aria-label="Projeto anterior">← Anterior</button>
+              <button type="button" class="modal-nav-btn" id="modal-next-btn" aria-label="Próximo projeto">Próximo →</button>
+            </div>
+
+            <div id="modal-live-wrap" class="live-wrap hidden">
+              <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+                Acessar projeto online
+              </a>
+            </div>
           </div>
         </div>
       </div>
